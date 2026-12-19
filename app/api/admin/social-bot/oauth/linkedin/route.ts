@@ -1,7 +1,10 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+const LINKEDIN_OAUTH_STATE_COOKIE = "li_oauth_state";
 
 /**
  * GET /api/admin/social-bot/oauth/linkedin
@@ -25,15 +28,24 @@ export async function GET(req: NextRequest) {
   }
 
   const redirectUri = `${process.env.NEXT_PUBLIC_SITE_URL || "https://www.abdulnabi.org"}/api/admin/social-bot/oauth/linkedin/callback`;
+  const state = crypto.randomBytes(24).toString("hex");
 
   const params = new URLSearchParams({
     response_type: "code",
     client_id: clientId,
     redirect_uri: redirectUri,
-    state: "linkedin_oauth_" + Date.now(),
+    state,
     scope: "openid profile email w_member_social",
   });
 
   const authUrl = `https://www.linkedin.com/oauth/v2/authorization?${params.toString()}`;
-  return NextResponse.redirect(authUrl);
+  const response = NextResponse.redirect(authUrl);
+  response.cookies.set(LINKEDIN_OAUTH_STATE_COOKIE, state, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 600,
+  });
+  return response;
 }

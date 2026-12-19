@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { runAutoBlog } from "@/lib/ai-blog-generator";
@@ -12,10 +13,17 @@ export const maxDuration = 300; // 5 minutes max (Vercel Pro allows up to 5min f
 const CRON_LOG_KEY = "auto_blog_cron_log";
 const ENABLED_KEY = "auto_blog_enabled";
 
+function safeTokenEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
 async function isAuthorizedCaller(req: NextRequest): Promise<boolean> {
   const authHeader = req.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && authHeader === `Bearer ${cronSecret}`) {
+  if (cronSecret && authHeader && safeTokenEqual(authHeader, `Bearer ${cronSecret}`)) {
     return true;
   }
 
@@ -146,6 +154,7 @@ export async function POST(req: NextRequest) {
       durationSeconds: duration,
     });
   } catch (err) {
-    return GET(req);
+    console.error("[cron/auto-blog POST error]", err);
+    return NextResponse.json({ error: "Invalid auto-blog POST payload" }, { status: 400 });
   }
 }

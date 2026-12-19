@@ -119,7 +119,11 @@ export async function POST(req: NextRequest) {
       const expectedSig = base64UrlEncode(
         crypto.createHmac("sha256", secret).update(`${parts[0]}.${parts[1]}`).digest()
       );
-      const isSignatureValid = expectedSig === signature;
+      const expectedBuf = Buffer.from(expectedSig);
+      const actualBuf = Buffer.from(signature);
+      const isSignatureValid =
+        expectedBuf.length === actualBuf.length &&
+        crypto.timingSafeEqual(expectedBuf, actualBuf);
 
       if (secret.length < 32) {
         issues.push({
@@ -153,8 +157,8 @@ export async function POST(req: NextRequest) {
         ? "WARNING"
         : "SECURE",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[aegis-appsec/jwt error]", err);
-    return NextResponse.json({ error: err.message || "JWT Inspection failed" }, { status: 500 });
+    return NextResponse.json({ error: "JWT inspection failed" }, { status: 500 });
   }
 }

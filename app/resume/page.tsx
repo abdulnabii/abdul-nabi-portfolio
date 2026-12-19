@@ -134,7 +134,7 @@ export default function ResumePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <div id="resume-printable-area" className="min-h-screen bg-slate-950 text-slate-100 section-padding pt-24 pb-20 print:bg-white print:text-black print:p-0 print:pt-0">
       <div className="container-narrow max-w-4xl space-y-8 print:max-w-none print:w-full">

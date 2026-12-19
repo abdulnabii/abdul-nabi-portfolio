@@ -286,7 +286,7 @@ export async function GET(request: NextRequest) {
         fill="${t.accent2}" fill-opacity="0.12"
         stroke="${t.accent2}" stroke-width="1" stroke-opacity="0.4"/>
   <text x="366" y="125" fill="${t.accent2}" font-family="system-ui,sans-serif"
-        font-size="11" font-weight="700" text-anchor="middle">● ${catUpper}</text>
+        font-size="11" font-weight="700" text-anchor="middle">● ${escapeXml(catUpper)}</text>
 
   <!-- Live Status Dot -->
   <circle cx="503" cy="121" r="5" fill="#22c55e" filter="url(#softGlow)"/>

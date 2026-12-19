@@ -40,8 +40,8 @@ export async function POST(req: NextRequest) {
       post: updated,
       message: `Post scheduled for ${schedDate.toLocaleString()}`,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("POST /api/admin/social-bot/schedule error:", err);
-    return NextResponse.json({ error: err.message || "Failed to schedule social post" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to schedule social post" }, { status: 500 });
   }
 }

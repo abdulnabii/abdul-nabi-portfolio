@@ -97,7 +97,21 @@ export function AdminShell({ email, children }: AdminShellProps) {
     }
 
     return () => {
-      // Restore public theme mode from Supabase DB when leaving admin
+      // Restore public theme mode (respecting saved visitor preference first) when leaving admin
+      try {
+        const savedPublic = localStorage.getItem("app_theme");
+        if (savedPublic === "light" || savedPublic === "dark") {
+          if (savedPublic === "light") {
+            root.classList.add("light");
+            root.classList.remove("dark");
+          } else {
+            root.classList.add("dark");
+            root.classList.remove("light");
+          }
+          return;
+        }
+      } catch {}
+
       fetch(`/api/admin/background-theme?t=${Date.now()}`, { cache: "no-store" })
         .then((r) => r.json())
         .then((d) => {
@@ -109,7 +123,6 @@ export function AdminShell({ email, children }: AdminShellProps) {
             root.classList.add("dark");
             root.classList.remove("light");
           }
-          try { localStorage.setItem("app_theme", mode); } catch {}
         })
         .catch(() => {});
     };

@@ -69,6 +69,14 @@ export async function POST(request: NextRequest) {
 
     // 3. OpenAI Streaming vs Local Edge Mock Streaming
     if (isRealKey) {
+      const sanitizedMessages = messages
+        .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+        .slice(-12)
+        .map((m) => ({
+          role: m.role as "user" | "assistant",
+          content: m.content.slice(0, 1000),
+        }));
+
       // Proxy streaming request to OpenAI
       const response = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
@@ -84,7 +92,7 @@ export async function POST(request: NextRequest) {
               content:
                 "You are the Pulse Support Chat agent, demonstrating secure Edge streaming. Keep answers concise, and speak to Abdul Nabi's skills in Next.js, TypeScript, and Application Security. Use simple markdown (bold, lists, code).",
             },
-            ...messages,
+            ...sanitizedMessages,
           ],
           temperature: 0.6,
           max_tokens: 500,

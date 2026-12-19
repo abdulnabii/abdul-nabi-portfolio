@@ -74,7 +74,7 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
           padding="none"
           className="flex h-full flex-col overflow-hidden cursor-grow"
         >
-          <div className="relative h-44 w-full overflow-hidden border-b border-white/10 bg-[#060a17]">
+          <div className="dark-overlay relative h-44 w-full overflow-hidden border-b border-white/10 bg-[#060a17]">
             <div className="relative h-full w-full bg-gradient-to-br from-indigo-950 via-[#0a0f1e] to-purple-950/80 p-5 flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
@@ -93,6 +93,7 @@ export function BlogCard({ post, index = 0 }: BlogCardProps) {
                 alt={post.title}
                 fill
                 unoptimized
+                priority={index < 3}
                 onLoad={() => setIsLoaded(true)}
                 onError={handleImageError}
                 referrerPolicy="no-referrer"

@@ -26,7 +26,12 @@ async function hasValidAdminSession(token: string | undefined): Promise<boolean>
       .map((byte) => byte.toString(16).padStart(2, "0"))
       .join("");
 
-    if (signature !== expected) return false;
+    if (signature.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < signature.length; i++) {
+      diff |= signature.charCodeAt(i) ^ expected.charCodeAt(i);
+    }
+    if (diff !== 0) return false;
 
     const base64 = payloadB64.replace(/-/g, "+").replace(/_/g, "/");
     const decoded = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "="));

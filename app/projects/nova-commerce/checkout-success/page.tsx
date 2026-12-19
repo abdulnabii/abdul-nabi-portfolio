@@ -42,7 +42,7 @@ export default function CheckoutSuccessPage({ searchParams = {} }: CheckoutSucce
   const orderTotal = receiptItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   return (
-    <div className="section-padding pt-32 md:pt-36 bg-gradient-to-b from-[#0a0f1e] via-[#050814] to-[#0a0f1e] min-h-screen flex items-center justify-center">
+    <div className="section-padding pt-32 md:pt-36 min-h-screen flex items-center justify-center">
       <div className="container-narrow max-w-lg">
         
         <GlassCard padding="lg" elevated className="text-center space-y-6">

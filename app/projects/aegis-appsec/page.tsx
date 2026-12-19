@@ -120,7 +120,7 @@ export default async function AegisAppSecPage() {
   }
 
   return (
-    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-12">
+    <div className="min-h-screen pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-12">
       {/* ── Navigation Breadcrumb ── */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link

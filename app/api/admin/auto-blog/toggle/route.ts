@@ -26,7 +26,11 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { enabled } = (await req.json()) as { enabled: boolean };
+    const body = (await req.json()) as { enabled?: unknown };
+    if (typeof body?.enabled !== "boolean") {
+      return NextResponse.json({ error: "enabled must be a boolean" }, { status: 400 });
+    }
+    const enabled = body.enabled;
     await supabaseDbUpsert("site_settings", [
       {
         key: ENABLED_KEY,

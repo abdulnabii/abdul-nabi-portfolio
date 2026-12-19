@@ -1,7 +1,7 @@
 import { getAdminSession } from "@/lib/auth";
 import { promises as fs } from "fs";
 import path from "path";
-import { exec } from "child_process";
+import { execFile } from "child_process";
 import { promisify } from "util";
 import { NextRequest, NextResponse } from "next/server";
 import { getSocialCredentials, saveSocialCredentials } from "@/lib/social-credentials-store";
@@ -9,7 +9,7 @@ import { supabaseDbQuery, supabaseDbUpsert } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 const STREAK_FILE = path.join(process.cwd(), "data", "streak.json");
 const GITHUB_REPO_OWNER = process.env.STREAK_GITHUB_OWNER || "abdulnabii";
 const GITHUB_REPO_NAME = process.env.STREAK_GITHUB_REPO || "priv";
@@ -234,7 +234,7 @@ export async function GET(req: NextRequest) {
 
     if (!currentHash) {
       try {
-        const { stdout } = await execAsync("git rev-parse --short HEAD", { timeout: 2000 });
+        const { stdout } = await execFileAsync("git", ["rev-parse", "--short", "HEAD"], { timeout: 2000 });
         if (stdout && stdout.trim()) {
           currentHash = stdout.trim();
         }
@@ -255,8 +255,9 @@ export async function GET(req: NextRequest) {
         hasGitHubToken,
       },
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Failed to load streak" }, { status: 500 });
+  } catch (err: unknown) {
+    console.error("[streak-keeper GET error]", err);
+    return NextResponse.json({ error: "Failed to load streak" }, { status: 500 });
   }
 }
 
@@ -349,28 +350,31 @@ export async function POST(req: NextRequest) {
           const entry = `[${nowStr}] Automated commit trigger (Day ${nextStreakCount}) - ${customMessage}\n`;
           await fs.appendFile(logPath, entry, "utf8");
 
-          await execAsync(`git add "${STREAK_TARGET_FILE}"`, { cwd: localPrivDir, timeout: 8000 });
-          const commitMsg = customMessage.startsWith("chore:")
-            ? customMessage
+          await execFileAsync("git", ["add", STREAK_TARGET_FILE], { cwd: localPrivDir, timeout: 8000 });
+          const cleanCustom = customMessage.replace(/[\r\n\0]/g, " ").slice(0, 200);
+          const commitMsg = cleanCustom.startsWith("chore:")
+            ? cleanCustom
             : `chore: automated activity commit at ${nowStr} [skip ci]`;
-          const { stdout: commitOut } = await execAsync(
-            `git commit -m "${commitMsg.replace(/"/g, '\\"')}"`,
+          const { stdout: commitOut } = await execFileAsync(
+            "git",
+            ["commit", "-m", commitMsg],
             { cwd: localPrivDir, timeout: 8000 }
           );
-          const { stdout: pushOut } = await execAsync("git push origin main", { cwd: localPrivDir, timeout: 30000 });
+          const { stdout: pushOut } = await execFileAsync("git", ["push", "origin", "main"], { cwd: localPrivDir, timeout: 30000 });
 
           gitLog = `${commitOut}\n${pushOut}`.trim();
           methodUsed = "local_git";
 
-          const { stdout: hashOut } = await execAsync("git rev-parse --short HEAD", { cwd: localPrivDir, timeout: 3000 });
+          const { stdout: hashOut } = await execFileAsync("git", ["rev-parse", "--short", "HEAD"], { cwd: localPrivDir, timeout: 3000 });
           if (hashOut && hashOut.trim()) {
             commitHash = hashOut.trim();
             commitUrl = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/commit/${commitHash}`;
           }
-        } catch (localErr: any) {
+        } catch (localErr: unknown) {
+          console.error("[streak-keeper local git error]", localErr);
           return NextResponse.json(
             {
-              error: `Local git push to ${localPrivDir} failed: ${localErr.message}. Enter a GitHub Token for cloud push instead.`,
+              error: "Local git push failed. Enter a GitHub Token for cloud push instead.",
               requiresToken: true,
             },
             { status: 400 }
@@ -420,10 +424,10 @@ export async function POST(req: NextRequest) {
       methodUsed,
       gitLog,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[streak-keeper POST error]", err);
     return NextResponse.json(
-      { error: err.message || "Failed to execute streak push" },
+      { error: "Failed to execute streak push" },
       { status: 500 }
     );
   }

@@ -10,11 +10,15 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { to, subject, body: messageBody, inboxItemId } = body;
+    const to = typeof body?.to === "string" ? body.to.trim() : "";
+    const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
+    const messageBody = typeof body?.body === "string" ? body.body.trim() : "";
+    const inboxItemId = typeof body?.inboxItemId === "string" ? body.inboxItemId.trim() : "";
 
-    if (!to || !subject || !messageBody || !inboxItemId) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!to || !emailRegex.test(to) || !subject || !messageBody || !inboxItemId) {
       return NextResponse.json(
-        { error: "Missing required reply fields" },
+        { error: "Missing or invalid required reply fields" },
         { status: 400 }
       );
     }

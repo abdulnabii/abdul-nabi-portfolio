@@ -186,7 +186,7 @@ export function Navbar() {
             <span
               className={cn(
                 "hidden text-sm font-semibold tracking-wide sm:block transition-colors",
-                isLight && scrolled ? "text-slate-900" : "text-white"
+                isLight ? "text-slate-900" : "text-white"
               )}
             >
               {name}
@@ -198,8 +198,8 @@ export function Navbar() {
             <div
               className={cn(
                 "hidden md:flex items-center rounded-full border p-1.5 backdrop-blur-md transition-colors",
-                isLight && scrolled
-                  ? "border-slate-300/80 bg-slate-100/80"
+                isLight
+                  ? "border-slate-300/80 bg-white/80 shadow-sm"
                   : "border-white/10 bg-white/[0.05]"
               )}
             >
@@ -220,7 +220,7 @@ export function Navbar() {
                             ? isLight
                               ? "bg-indigo-600 text-white shadow-sm px-3 border border-indigo-500"
                               : "bg-[#6D5EF8]/30 text-white border border-[#6D5EF8]/50 shadow-sm px-3"
-                            : isLight && scrolled
+                            : isLight
                               ? "border border-transparent text-slate-700 hover:bg-slate-200/80 hover:text-slate-900 hover:px-3"
                               : "border border-transparent text-slate-300 hover:bg-white/10 hover:text-white hover:px-3"
                         )}
@@ -232,7 +232,7 @@ export function Navbar() {
                               ? isLight
                                 ? "text-white"
                                 : "text-indigo-300"
-                              : isLight && scrolled
+                              : isLight
                                 ? "text-slate-600 group-hover:text-indigo-600"
                                 : "text-slate-400 group-hover:text-indigo-400"
                           )}
@@ -259,16 +259,16 @@ export function Navbar() {
               onClick={openCommandPalette}
               className={cn(
                 "group flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-all duration-200",
-                isLight && scrolled
-                  ? "border-slate-300 bg-slate-100 text-slate-700 hover:border-slate-400 hover:bg-slate-200/80 hover:text-slate-900"
+                isLight
+                  ? "border-slate-300 bg-white/90 text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900"
                   : "border-white/10 bg-white/[0.05] text-slate-300 hover:border-white/20 hover:bg-white/10 hover:text-white"
               )}
               title="Search & Commands (Cmd+K / Ctrl+K)"
               aria-label="Open Command Palette"
             >
-              <Search className="h-3.5 w-3.5 text-indigo-400 group-hover:scale-110 transition-transform" />
-              <span className="hidden lg:inline text-[11px] text-slate-400 group-hover:text-slate-200">Search</span>
-              <kbd className="hidden sm:inline-flex items-center rounded border border-white/10 bg-white/[0.08] px-1 py-0.2 text-[9px] font-mono text-slate-400">
+              <Search className={cn("h-3.5 w-3.5 group-hover:scale-110 transition-transform", isLight ? "text-indigo-600" : "text-indigo-400")} />
+              <span className={cn("hidden lg:inline text-[11px]", isLight ? "text-slate-600 group-hover:text-slate-900" : "text-slate-400 group-hover:text-slate-200")}>Search</span>
+              <kbd className={cn("hidden sm:inline-flex items-center rounded border px-1 py-0.2 text-[9px] font-mono", isLight ? "border-slate-300 bg-slate-100 text-slate-600" : "border-white/10 bg-white/[0.08] text-slate-400")}>
                 ⌘K
               </kbd>
             </button>
@@ -306,7 +306,7 @@ export function Navbar() {
               size="sm"
               className={cn(
                 "md:hidden !h-9 !w-9 !rounded-full transition-colors",
-                isLight && scrolled ? "text-slate-900 border-slate-300" : ""
+                isLight ? "!bg-white/90 !text-slate-900 !border-slate-300 hover:!bg-slate-100 shadow-sm" : ""
               )}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}

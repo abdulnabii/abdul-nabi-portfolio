@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import {
@@ -7,6 +8,15 @@ import {
 } from "@/lib/social-credentials-store";
 
 export const dynamic = "force-dynamic";
+
+const LINKEDIN_OAUTH_STATE_COOKIE = "li_oauth_state";
+
+function safeStateEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 /**
  * GET /api/admin/social-bot/oauth/linkedin/callback
@@ -28,10 +38,13 @@ export async function GET(req: NextRequest) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abdulnabi.org";
   const adminUrl = `${siteUrl}/admin/social-bot`;
 
-  if (!state || !state.startsWith("linkedin_oauth_")) {
-    return NextResponse.redirect(
+  const cookieState = req.cookies.get(LINKEDIN_OAUTH_STATE_COOKIE)?.value;
+  if (!state || !cookieState || !safeStateEqual(state, cookieState)) {
+    const res = NextResponse.redirect(
       `${adminUrl}?oauth_error=${encodeURIComponent("Invalid or expired OAuth state parameter.")}`
     );
+    res.cookies.delete(LINKEDIN_OAUTH_STATE_COOKIE);
+    return res;
   }
 
   // ── Handle OAuth errors from LinkedIn ───────────────────────────────────────
@@ -129,11 +142,15 @@ export async function GET(req: NextRequest) {
     const successMsg = encodeURIComponent(
       `✅ LinkedIn connected! Signed in as ${linkedInName || personUrn}. Token valid for ${Math.floor(expiresIn / 86400)} days.`
     );
-    return NextResponse.redirect(`${adminUrl}?oauth_success=${successMsg}`);
-  } catch (err: any) {
+    const response = NextResponse.redirect(`${adminUrl}?oauth_success=${successMsg}`);
+    response.cookies.delete(LINKEDIN_OAUTH_STATE_COOKIE);
+    return response;
+  } catch (err: unknown) {
     console.error("[linkedin-oauth-callback]", err);
-    return NextResponse.redirect(
-      `${adminUrl}?oauth_error=${encodeURIComponent(err.message || "Unexpected error during OAuth flow.")}`
+    const response = NextResponse.redirect(
+      `${adminUrl}?oauth_error=${encodeURIComponent("Unexpected error during OAuth flow.")}`
     );
+    response.cookies.delete(LINKEDIN_OAUTH_STATE_COOKIE);
+    return response;
   }
 }

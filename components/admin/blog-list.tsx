@@ -713,7 +713,7 @@ export function BlogList({ posts: initial, initialTrash = [] }: BlogListProps) {
 
                       {!post.published && !scheduled && (
                         <Link
-                          href={`/api/preview?secret=${process.env.NEXT_PUBLIC_PREVIEW_SECRET || "default_preview_secret"}&type=blog&slug=${post.slug}`}
+                          href={`/api/preview?type=blog&slug=${encodeURIComponent(post.slug)}`}
                           target="_blank"
                         >
                           <Button variant="secondary" size="sm" type="button" className="text-amber-300 border-amber-500/20 hover:bg-amber-500/10">

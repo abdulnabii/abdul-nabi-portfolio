@@ -135,7 +135,7 @@ export default async function DynamicProjectPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="relative min-h-screen pt-28 md:pt-36">
       <div className="section-padding pb-20">

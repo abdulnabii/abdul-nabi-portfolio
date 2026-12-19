@@ -276,7 +276,7 @@ function ArticleImageFigure({
   };
 
   return (
-    <figure className="my-8 overflow-hidden rounded-2xl border border-white/10 bg-[#060a17]/90 p-2 sm:p-3 shadow-2xl transition-all duration-300 hover:border-indigo-500/30">
+    <figure className="dark-overlay my-8 overflow-hidden rounded-2xl border border-white/10 bg-[#060a17]/90 p-2 sm:p-3 shadow-2xl transition-all duration-300 hover:border-indigo-500/30">
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-slate-900/90">
         <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-indigo-950 via-[#0a0f1e] to-slate-900 p-6">
           <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-indigo-500/30 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-mono text-indigo-300">

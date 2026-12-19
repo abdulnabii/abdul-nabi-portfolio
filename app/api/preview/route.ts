@@ -1,6 +1,17 @@
+import crypto from "crypto";
 import { draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextRequest } from "next/server";
+import { getAdminSession } from "@/lib/auth";
+
+const SLUG_PATTERN = /^[a-zA-Z0-9_-]{1,120}$/;
+
+function safeSecretEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
@@ -8,14 +19,18 @@ export async function GET(req: NextRequest) {
   const type = searchParams.get("type");
   const slug = searchParams.get("slug");
 
-  const expectedToken = process.env.PREVIEW_SECRET_TOKEN || "default_preview_secret";
+  const session = await getAdminSession();
+  const configuredToken = process.env.PREVIEW_SECRET_TOKEN;
+  const hasValidToken =
+    Boolean(configuredToken && configuredToken.length >= 16 && secret) &&
+    safeSecretEqual(secret as string, configuredToken as string);
 
-  if (secret !== expectedToken) {
-    return new Response("Invalid preview token", { status: 401 });
+  if (!session && !hasValidToken) {
+    return new Response("Unauthorized preview access", { status: 401 });
   }
 
-  if (!slug) {
-    return new Response("Missing slug parameter", { status: 400 });
+  if (!slug || !SLUG_PATTERN.test(slug)) {
+    return new Response("Invalid or missing slug parameter", { status: 400 });
   }
 
   draftMode().enable();

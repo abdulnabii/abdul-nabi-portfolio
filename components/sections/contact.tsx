@@ -308,7 +308,7 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => setCalendlyOpen(true)}
-                  className="group w-full flex items-center justify-between rounded-xl border border-indigo-500/30 bg-gradient-to-r from-indigo-950/40 via-slate-900/60 to-purple-950/40 p-3.5 transition-all hover:border-indigo-400 hover:bg-indigo-900/30 text-left shadow-lg shadow-indigo-950/20 cursor-pointer"
+                  className="group w-full flex items-center justify-between rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5 transition-all hover:border-indigo-400 hover:bg-indigo-500/20 text-left shadow-lg shadow-indigo-950/10 cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-indigo-500/30 bg-indigo-500/20 text-indigo-300 group-hover:scale-105 transition-transform">
@@ -348,10 +348,10 @@ export function Contact() {
                 <div className="pt-2">
                   <a
                     href={siteContent.resumeUrl}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-600/20 px-4 py-2.5 text-xs font-bold text-indigo-200 transition hover:bg-indigo-600 hover:text-white hover:border-indigo-500 shadow-md cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-500 shadow-md cursor-pointer"
                   >
                     <FileText className="h-4 w-4" />
-                    View & Download Official CV (PDF)
+                    View &amp; Download Official CV (PDF)
                   </a>
                 </div>
               )}
@@ -433,7 +433,7 @@ export function Contact() {
                             onClick={() => selectInquiryType(t.id)}
                             className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-2.5 text-xs font-semibold transition cursor-pointer text-center ${
                               isSelected
-                                ? "border-indigo-500 bg-indigo-600/30 text-white shadow-md shadow-indigo-500/20"
+                                ? "border-indigo-500 bg-indigo-500/15 text-white shadow-md shadow-indigo-500/15"
                                 : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white"
                             }`}
                           >

@@ -24,7 +24,7 @@ function RelatedPostThumb({ item }: { item: BlogPost }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="relative h-28 w-full overflow-hidden bg-[#060a17]">
+    <div className="dark-overlay relative h-28 w-full overflow-hidden bg-[#060a17]">
       <div className="flex h-full w-full items-end bg-gradient-to-br from-indigo-950 via-[#0a0f1e] to-purple-950/70 p-4">
         <span className="inline-flex items-center gap-1 rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-indigo-300">
           <Sparkles className="h-3 w-3 text-indigo-400" />
@@ -223,7 +223,7 @@ export function BlogPostClient({ initialPost, slug, related }: BlogPostClientPro
         </LinkButton>
 
         <header className="mb-10">
-          <div className="relative mb-8 h-56 overflow-hidden rounded-3xl border border-white/10 sm:h-72 bg-[#060a17]">
+          <div className="dark-overlay relative mb-8 h-56 overflow-hidden rounded-3xl border border-white/10 sm:h-72 bg-[#060a17]">
             <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-indigo-950 via-[#0a0f1e] to-purple-950/80 p-6 sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-indigo-300">

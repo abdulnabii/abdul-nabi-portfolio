@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
       : ["Full-Stack", "TypeScript", "AI / ML"];
 
     if (slug) {
-      const post = (seedBlogs as any[]).find((p) => p.slug === slug);
+      const post = (seedBlogs as any[]).find((p) => p.slug === slug && p.published !== false);
       if (post) {
         title = post.title;
         date = post.date || date;

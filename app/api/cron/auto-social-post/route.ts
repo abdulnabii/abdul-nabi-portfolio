@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { executeAutoPosterCycle } from "@/lib/social-bot-scheduler";
 import { getSocialCredentials } from "@/lib/social-credentials-store";
@@ -5,11 +6,18 @@ import { getAdminSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
+function safeTokenEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
 async function isAuthorizedCaller(req: NextRequest): Promise<boolean> {
   // 1. Check CRON_SECRET Bearer header (for Vercel Cron or automated schedulers)
   const authHeader = req.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && authHeader === `Bearer ${cronSecret}`) {
+  if (cronSecret && authHeader && safeTokenEqual(authHeader, `Bearer ${cronSecret}`)) {
     return true;
   }
 

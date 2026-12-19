@@ -87,11 +87,12 @@ export default async function BlogPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="section-padding pt-32 md:pt-36">
         <div className="container-narrow">
           <SectionHeading
+            as="h1"
             eyebrow="Journal"
             title="Blog"
             subtitle="Practical notes on product UI, application security, App Router architecture, and shipping discipline."

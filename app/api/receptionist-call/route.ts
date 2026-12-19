@@ -71,14 +71,18 @@ export async function POST(req: NextRequest) {
 
     // If this is a call completion log action:
     if (body.action === "log_call") {
-      const name = body.callerName?.trim() || "Anonymous Caller";
-      const contact = body.contactInfo?.trim() || "No contact provided";
-      const type = body.inquiryType || "Voice Call Lead";
-      const details = body.inquiryDetails || "Call completed with receptionist.";
+      const name = String(body.callerName || "Anonymous Caller").trim().slice(0, 120) || "Anonymous Caller";
+      const contact = String(body.contactInfo || "No contact provided").trim().slice(0, 160) || "No contact provided";
+      const type = String(body.inquiryType || "Voice Call Lead").trim().slice(0, 80) || "Voice Call Lead";
+      const details = String(body.inquiryDetails || "Call completed with receptionist.").trim().slice(0, 1000);
 
-      const formattedTranscript = body.transcript
-        ? body.transcript.map((t) => `${t.role === "caller" ? "👤 Caller" : "🤖 Receptionist"}: ${t.text}`).join("\n")
-        : "No transcript recorded";
+      const safeTranscript = Array.isArray(body.transcript) ? body.transcript.slice(0, 50) : [];
+      const formattedTranscript =
+        safeTranscript.length > 0
+          ? safeTranscript
+              .map((t) => `${t.role === "caller" ? "👤 Caller" : "🤖 Receptionist"}: ${String(t.text || "").slice(0, 500)}`)
+              .join("\n")
+          : "No transcript recorded";
 
       const subject = `[📞 Voice Call Lead] ${type} — ${name}`;
       const message = `CALLER SUMMARY:
@@ -162,8 +166,8 @@ ${formattedTranscript}
     }
 
     return NextResponse.json({ reply, ok: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[api/receptionist-call]", err);
-    return NextResponse.json({ error: err.message || "Failed to process receptionist call." }, { status: 500 });
+    return NextResponse.json({ error: "Failed to process receptionist call." }, { status: 500 });
   }
 }

@@ -207,67 +207,203 @@ html.light .glass-input:focus {
 /* Contextual Text Adaptation for Light Mode */
 html.light .glass .text-white,
 html.light .glass-elevated .text-white,
-html.light main > div .text-white,
+html.light .glass.text-white,
+html.light .glass-elevated.text-white,
+html.light main .text-white,
 html.light section .text-white,
 html.light footer .text-white {
   color: #0f172a;
+}
+
+html.light main .text-white\/20,
+html.light section .text-white\/20 {
+  color: rgba(15, 23, 42, 0.22);
 }
 
 html.light .glass .text-slate-100,
 html.light .glass .text-slate-200,
 html.light .glass-elevated .text-slate-100,
 html.light .glass-elevated .text-slate-200,
-html.light section .text-slate-200 {
+html.light main .text-slate-100,
+html.light main .text-slate-200,
+html.light section .text-slate-100,
+html.light section .text-slate-200,
+html.light footer .text-slate-100,
+html.light footer .text-slate-200 {
   color: #1e293b;
 }
 
 html.light .glass .text-slate-300,
 html.light .glass-elevated .text-slate-300,
-html.light section .text-slate-300 {
+html.light main .text-slate-300,
+html.light section .text-slate-300,
+html.light footer .text-slate-300 {
   color: #334155;
 }
 
 html.light .glass .text-slate-400,
 html.light .glass-elevated .text-slate-400,
-html.light section .text-slate-400 {
+html.light main .text-slate-400,
+html.light section .text-slate-400,
+html.light footer .text-slate-400 {
   color: #475569;
 }
 
 html.light .glass .text-slate-500,
-html.light section .text-slate-500 {
+html.light main .text-slate-500,
+html.light section .text-slate-500,
+html.light footer .text-slate-500 {
   color: #64748b;
 }
 
-/* Accent colors in Light Mode */
-html.light .text-indigo-400,
-html.light .text-indigo-300,
+html.light main .hover\:text-white:hover,
+html.light footer .hover\:text-white:hover,
+html.light .group:hover .group-hover\:text-white {
+  color: #0f172a;
+}
+
+/* Dark image/media overlays stay dark-themed even in Light Mode */
+html.light .dark-overlay,
+html.light .dark-overlay * {
+  --overlay-lock: 1;
+}
+
+html.light .dark-overlay .text-white {
+  color: #ffffff !important;
+}
+
+html.light .dark-overlay .text-slate-100 {
+  color: #f1f5f9 !important;
+}
+
+html.light .dark-overlay .text-slate-200 {
+  color: #e2e8f0 !important;
+}
+
+html.light .dark-overlay .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+
+html.light .dark-overlay .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.light .dark-overlay .text-indigo-300 {
+  color: #a5b4fc !important;
+}
+
+html.light .dark-overlay .text-amber-300 {
+  color: #fcd34d !important;
+}
+
+html.light .dark-overlay .text-emerald-300 {
+  color: #6ee7b7 !important;
+}
+
+/* Accent & semantic colors in Light Mode */
+html.light main .text-indigo-400,
+html.light main .text-indigo-300,
+html.light main .text-indigo-200,
+html.light .glass .text-indigo-400,
+html.light .glass .text-indigo-300,
+html.light .glass .text-indigo-200,
 html.light .text-accent-soft {
-  color: #4f46e5;
+  color: #4338ca;
 }
 
-html.light .text-amber-400,
-html.light .text-amber-300 {
-  color: #d97706;
+html.light main .text-amber-400,
+html.light main .text-amber-300,
+html.light .glass .text-amber-400,
+html.light .glass .text-amber-300 {
+  color: #b45309;
 }
 
-html.light .text-emerald-400,
-html.light .text-emerald-300 {
-  color: #059669;
+html.light main .text-emerald-400,
+html.light main .text-emerald-300,
+html.light main .text-emerald-200,
+html.light .glass .text-emerald-400,
+html.light .glass .text-emerald-300,
+html.light .glass .text-emerald-200 {
+  color: #047857;
 }
 
-html.light .text-cyan-400,
-html.light .text-cyan-300 {
-  color: #0284c7;
+html.light main .text-cyan-400,
+html.light main .text-cyan-300,
+html.light .glass .text-cyan-400,
+html.light .glass .text-cyan-300 {
+  color: #0369a1;
 }
 
-/* Buttons, Badges, and Code Snippets retain white text */
-html.light button[class*="bg-accent"] *,
-html.light a[class*="bg-accent"] *,
-html.light button[class*="bg-indigo"] *,
-html.light a[class*="bg-indigo"] *,
-html.light [class*="bg-indigo-600"] *,
-html.light [class*="bg-indigo-700"] *,
-html.light [class*="bg-accent"] * {
+html.light main .text-rose-300,
+html.light main .text-rose-400,
+html.light main .text-red-300 {
+  color: #be123c;
+}
+
+html.light main .text-purple-300,
+html.light main .text-violet-300 {
+  color: #6d28d9;
+}
+
+html.light main .text-orange-300,
+html.light main .text-yellow-300 {
+  color: #c2410c;
+}
+
+html.light main .text-blue-300 {
+  color: #1d4ed8;
+}
+
+html.light main .text-teal-300 {
+  color: #0f766e;
+}
+
+/* Dark cards & inputs inside public Light Mode flip cleanly to crisp light surfaces */
+html.light main .bg-slate-900\/50,
+html.light main .bg-slate-900\/60,
+html.light main .bg-\[\#070d1d\]\/90 {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(203, 213, 225, 0.85);
+}
+
+html.light main input.bg-\[\#060a17\]\/90,
+html.light main input.bg-white\/5,
+html.light main input.bg-white\/\[0\.04\] {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html.light main .bg-emerald-950\/30 {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+html.light main .from-indigo-950\/40 {
+  --tw-gradient-from: rgba(224, 231, 255, 0.8) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(238, 242, 255, 0.8) var(--tw-gradient-to-position);
+  --tw-gradient-via-stops: rgba(241, 245, 249, 0.9);
+}
+
+html.light main .from-indigo-900\/30 {
+  --tw-gradient-from: rgba(224, 231, 255, 0.75) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(243, 232, 255, 0.75) var(--tw-gradient-to-position);
+}
+
+/* Solid filled CTA buttons retain crisp white text (never match translucent /10 /20 /hover classes) */
+html.light [class~="bg-indigo-600"],
+html.light [class~="bg-indigo-600"] *,
+html.light [class~="bg-indigo-500"],
+html.light [class~="bg-indigo-500"] *,
+html.light [class~="bg-accent"],
+html.light [class~="bg-accent"] *,
+html.light [class~="bg-accent/90"],
+html.light [class~="bg-accent/90"] *,
+html.light [class~="bg-accent/80"],
+html.light [class~="bg-accent/80"] *,
+html.light [class~="from-indigo-600"],
+html.light [class~="from-indigo-600"] *,
+html.light [class~="bg-emerald-600"],
+html.light [class~="bg-emerald-600"] * {
   color: #ffffff !important;
 }
 
@@ -290,7 +426,7 @@ html.light header nav.bg-\[\#050814\]\/85 {
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06) !important;
 }
 
-html.light nav ul {
+html.light header nav ul {
   background-color: rgba(241, 245, 249, 0.9) !important;
   border-color: #e2e8f0 !important;
 }
@@ -312,8 +448,16 @@ html.light .border-white\/20 {
 
 /* Backgrounds in Day Mode */
 html.light .bg-white\/5,
-html.light .bg-white\/10 {
-  background-color: rgba(241, 245, 249, 0.85);
+html.light .bg-white\/10,
+html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\] {
+  background-color: rgba(241, 245, 249, 0.88);
+}
+
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(226, 232, 240, 0.8);
 }
 
 html.light .hover\:bg-white\/10:hover {

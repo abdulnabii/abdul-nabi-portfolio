@@ -30,19 +30,30 @@ export function ThemeModeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Immediate client hydration from localStorage
+  // Immediate client hydration from inline pre-paint script / localStorage
   useEffect(() => {
     try {
       const saved = localStorage.getItem("app_theme") as ThemeMode | null;
-      if (saved === "light" || saved === "dark") {
-        setThemeState(saved);
-        applyTheme(saved);
-      }
+      const domLight = document.documentElement.classList.contains("light");
+      const initial: ThemeMode =
+        saved === "light" || saved === "dark" ? saved : domLight ? "light" : "dark";
+      setThemeState(initial);
+      applyTheme(initial);
     } catch {}
   }, []);
 
-  const syncServerThemeMode = useCallback(async () => {
+  const syncServerThemeMode = useCallback(async (force = false) => {
     try {
+      let existingUserPref: string | null = null;
+      try {
+        existingUserPref = localStorage.getItem("app_theme");
+      } catch {}
+
+      // Preserve the visitor's explicit light/dark toggle across page navigations
+      if (!force && (existingUserPref === "light" || existingUserPref === "dark")) {
+        return;
+      }
+
       const res = await fetch(`/api/admin/background-theme?t=${Date.now()}`, {
         cache: "no-store",
         headers: { "Pragma": "no-cache" },
@@ -52,24 +63,37 @@ export function ThemeModeProvider({ children }: { children: React.ReactNode }) {
         if (data?.defaultMode === "light" || data?.defaultMode === "dark") {
           setThemeState(data.defaultMode as ThemeMode);
           applyTheme(data.defaultMode as ThemeMode);
-          try { localStorage.setItem("app_theme", data.defaultMode); } catch {}
+          if (force) {
+            try { localStorage.setItem("app_theme", data.defaultMode); } catch {}
+          }
         }
       }
     } catch {}
   }, []);
 
   useEffect(() => {
-    syncServerThemeMode();
+    syncServerThemeMode(false);
 
     const handleModeChange = (e: Event) => {
       const detail = (e as CustomEvent).detail;
       if (detail?.mode === "light" || detail?.mode === "dark") {
         setThemeState(detail.mode);
         applyTheme(detail.mode);
+        try { localStorage.setItem("app_theme", detail.mode); } catch {}
       } else {
-        syncServerThemeMode();
+        syncServerThemeMode(true);
       }
     };
+
+    // Keep React theme state aligned if documentElement classes change externally
+    const observer = new MutationObserver(() => {
+      const isLightDom = document.documentElement.classList.contains("light");
+      setThemeState((prev) => {
+        const next: ThemeMode = isLightDom ? "light" : "dark";
+        return prev === next ? prev : next;
+      });
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     // Cross-tab sync
     const handleStorage = (e: StorageEvent) => {
@@ -82,6 +106,7 @@ export function ThemeModeProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("theme-mode-changed", handleModeChange);
     window.addEventListener("storage", handleStorage);
     return () => {
+      observer.disconnect();
       window.removeEventListener("theme-mode-changed", handleModeChange);
       window.removeEventListener("storage", handleStorage);
     };
@@ -96,8 +121,8 @@ export function ThemeModeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
+    const currentlyLight = document.documentElement.classList.contains("light") || theme === "light";
+    setTheme(currentlyLight ? "dark" : "light");
   };
 
   return (

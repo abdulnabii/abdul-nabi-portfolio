@@ -191,7 +191,7 @@ export function ProjectList({ projects: initial }: ProjectListProps) {
               <div className="flex shrink-0 gap-2">
                 {project.published === false && (
                   <Link
-                    href={`/api/preview?secret=${process.env.NEXT_PUBLIC_PREVIEW_SECRET || "default_preview_secret"}&type=project&slug=${project.id}`}
+                    href={`/api/preview?type=project&slug=${encodeURIComponent(project.id)}`}
                     target="_blank"
                   >
                     <Button variant="secondary" size="sm" type="button" className="text-amber-300 border-amber-500/20 hover:bg-amber-500/10">
